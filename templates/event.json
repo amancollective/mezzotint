@@ -1,0 +1,39 @@
+{
+  "id": "event",
+  "name": "Event",
+  "description": "A talk or event announcement with the speaker's photo, date and place.",
+  "fields": {
+    "event": { "type": "text", "default": "Design systems that sell", "max": 80 },
+    "speaker": { "type": "text", "default": "Ana Okafor", "max": 40 },
+    "date": { "type": "text", "default": "Thursday 12 March, 6 pm", "max": 40 },
+    "place": { "type": "text", "default": "Online and in Toronto", "max": 40 },
+    "photo": { "type": "image", "default": "assets/speaker.jpg" },
+    "accent": { "type": "color", "default": "#FFC83D" }
+  },
+  "sizes": {
+    "1080x1080": {
+      "background": "#1C1738",
+      "layers": [
+        { "name": "ring", "type": "ellipse", "x": 690, "y": 70, "w": 330, "h": 330, "fill": "{accent}" },
+        { "name": "photo", "type": "image", "src": "{photo}", "x": 702, "y": 82, "w": 306, "h": 306, "shape": "circle", "fit": "cover" },
+        { "name": "label", "type": "text", "text": "Live talk", "x": 72, "y": 96, "w": 560, "h": 40, "font": "Archivo", "weight": 700, "size": 28, "lines": 1, "transform": "upper", "letterSpacing": 0.12, "color": "{accent}" },
+        { "name": "event", "type": "text", "text": "{event}", "x": 72, "y": 450, "w": 936, "h": 300, "font": "Archivo", "weight": 900, "size": 110, "minSize": 56, "lines": 3, "lineHeight": 1.0, "valign": "bottom", "color": "#F7F3FF" },
+        { "name": "speaker", "type": "text", "text": "with {speaker}", "x": 72, "y": 780, "w": 936, "h": 56, "font": "Archivo", "weight": 700, "size": 44, "minSize": 28, "lines": 1, "color": "#F7F3FF" },
+        { "name": "date", "type": "text", "text": "{date}", "x": 72, "y": 900, "w": 600, "h": 44, "font": "Archivo", "weight": 400, "size": 34, "minSize": 22, "lines": 1, "color": "#C3BADB" },
+        { "name": "place", "type": "text", "text": "{place}", "x": 72, "y": 950, "w": 600, "h": 44, "font": "Archivo", "weight": 400, "size": 34, "minSize": 22, "lines": 1, "color": "#C3BADB" }
+      ]
+    },
+    "1920x1080": {
+      "background": "#1C1738",
+      "layers": [
+        { "name": "ring", "type": "ellipse", "x": 1220, "y": 210, "w": 600, "h": 600, "fill": "{accent}" },
+        { "name": "photo", "type": "image", "src": "{photo}", "x": 1240, "y": 230, "w": 560, "h": 560, "shape": "circle", "fit": "cover" },
+        { "name": "label", "type": "text", "text": "Live talk", "x": 120, "y": 160, "w": 900, "h": 50, "font": "Archivo", "weight": 700, "size": 36, "lines": 1, "transform": "upper", "letterSpacing": 0.12, "color": "{accent}" },
+        { "name": "event", "type": "text", "text": "{event}", "x": 120, "y": 240, "w": 1000, "h": 420, "font": "Archivo", "weight": 900, "size": 140, "minSize": 72, "lines": 3, "lineHeight": 1.0, "valign": "middle", "color": "#F7F3FF" },
+        { "name": "speaker", "type": "text", "text": "with {speaker}", "x": 120, "y": 700, "w": 1000, "h": 70, "font": "Archivo", "weight": 700, "size": 56, "minSize": 32, "lines": 1, "color": "#F7F3FF" },
+        { "name": "date", "type": "text", "text": "{date}", "x": 120, "y": 840, "w": 1000, "h": 56, "font": "Archivo", "weight": 400, "size": 42, "minSize": 26, "lines": 1, "color": "#C3BADB" },
+        { "name": "place", "type": "text", "text": "{place}", "x": 120, "y": 904, "w": 1000, "h": 56, "font": "Archivo", "weight": 400, "size": 42, "minSize": 26, "lines": 1, "color": "#C3BADB" }
+      ]
+    }
+  }
+}

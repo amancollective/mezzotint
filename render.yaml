@@ -1,0 +1,14 @@
+# Lets "Deploy to Render" set up Mezzotint in a few clicks.
+services:
+  - type: web
+    name: mezzotint
+    runtime: node
+    plan: free
+    buildCommand: npm install --no-audit --no-fund
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: MEZZOTINT_API_KEYS
+        generateValue: true
+      - key: MEZZOTINT_SIGNING_SECRET
+        generateValue: true

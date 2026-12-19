@@ -1,0 +1,34 @@
+name: Something's broken
+description: Mezzotint isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Templates
+        - Text layout
+        - Pictures
+        - PNG or JPG output
+        - Deploying (Render, Docker)
+        - The template editor
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: The template and data
+      description: Paste the template JSON and the data you sent, or attach the image that came out wrong. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Docker on a VPS, Node 22 on macOS

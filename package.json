@@ -1,0 +1,40 @@
+{
+  "name": "mezzotint",
+  "version": "1.0.0",
+  "description": "Design a marketing image once, then make the next thousand by API. Templates in, finished PNG and JPG images out, on a server you host.",
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "author": "Aman Dudeja (https://amandudeja.com)",
+  "homepage": "https://github.com/amancollective/mezzotint",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/amancollective/mezzotint.git"
+  },
+  "bugs": {
+    "url": "https://github.com/amancollective/mezzotint/issues"
+  },
+  "keywords": [
+    "image-generation",
+    "og-image",
+    "social-media-images",
+    "templates",
+    "api",
+    "self-hosted",
+    "bannerbear-alternative"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "site": "node scripts/site.mjs"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "opentype.js": "^1.3.4",
+    "jpeg-js": "^0.4.4"
+  }
+}

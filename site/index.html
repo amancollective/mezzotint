@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https:; font-src 'self'; connect-src 'self' https: data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Mezzotint: design an image once, make the next thousand by API</title>
+  <meta name="description" content="An open-source image generation API you host yourself. Templates in, finished marketing images out, in every size.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="logo.svg" alt="Mezzotint" width="164" height="40"></a>
+    <nav>
+      <a href="#editor">Editor</a>
+      <a href="#how">How it works</a>
+      <a href="https://github.com/amancollective/mezzotint">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Design it once. <span>Make the next thousand by API.</span></h1>
+      <p>Mezzotint turns a template and your data into finished marketing images, in every size you need, from your app, a spreadsheet or an automation tool. It's open source and runs on a server you host.</p>
+    </section>
+
+    <section id="editor" class="editor" aria-label="Template editor">
+      <aside class="panel side">
+        <label>Template
+          <select id="template"></select>
+        </label>
+        <p class="muted small" id="template-about"></p>
+        <div class="sizes" id="sizes" role="tablist" aria-label="Sizes"></div>
+        <form id="fields" autocomplete="off"></form>
+        <details>
+          <summary>Edit the layout</summary>
+          <p class="muted small">The template is plain JSON. Change it here, press Apply, then download it into your <code>templates</code> folder. <a href="https://github.com/amancollective/mezzotint/blob/main/docs/templates.md">How templates work</a>.</p>
+          <textarea id="json" rows="14" spellcheck="false"></textarea>
+          <div class="row-buttons">
+            <button type="button" class="btn" id="apply">Apply</button>
+            <button type="button" class="btn" id="dl-template">Download template</button>
+          </div>
+        </details>
+      </aside>
+
+      <div class="stage">
+        <div class="canvas panel" id="preview" aria-live="polite"></div>
+        <p class="problem" id="problem" role="alert" hidden></p>
+        <div class="row-buttons">
+          <button type="button" class="btn primary" id="dl-png">Download PNG</button>
+          <button type="button" class="btn" id="dl-svg">Download SVG</button>
+          <span class="muted small" id="dims"></span>
+        </div>
+
+        <div class="panel use">
+          <h2>Make it from your app</h2>
+          <label>Your Mezzotint address <input id="base" type="url" spellcheck="false" placeholder="https://your-mezzotint.onrender.com"></label>
+          <div class="snippet">
+            <div class="snippet-head"><b>Image link</b><button type="button" class="btn small" data-copy="link">Copy</button></div>
+            <pre><code id="out-link"></code></pre>
+            <p class="muted small">Works in a browser with your key, or anywhere once it's signed. See signed links in the README.</p>
+          </div>
+          <div class="snippet">
+            <div class="snippet-head"><b>All sizes at once</b><button type="button" class="btn small" data-copy="curl">Copy</button></div>
+            <pre><code id="out-curl"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="prose">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Make a template.</b> Start from an example here, or write the JSON by hand. Each size has its own layout, and fields like <code>{title}</code> mark what changes.</li>
+        <li><b>Put it on your server.</b> Drop the file in the <code>templates</code> folder of your Mezzotint copy. Add fonts to <code>fonts</code>.</li>
+        <li><b>Send data, get images.</b> One request makes every size, as PNG or JPG. Long text shrinks to fit, and stops with "…" if it still doesn't.</li>
+      </ol>
+      <p>Mezzotint is a small Node.js server with no database. The <a href="https://github.com/amancollective/mezzotint#host-your-own">step-by-step guide</a> covers Render, Docker and your own computer. Want your brand's templates made for you? <a href="https://amandudeja.com">Get in touch with Aman Dudeja</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Mezzotint is open source under the AGPL-3.0 licence. <a href="https://github.com/amancollective/mezzotint">Source on GitHub</a>.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

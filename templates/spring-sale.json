@@ -1,0 +1,50 @@
+{
+  "id": "spring-sale",
+  "name": "Spring sale",
+  "description": "A product with its name, price and a sale badge, in square, wide and story sizes.",
+  "fields": {
+    "title": { "type": "text", "default": "Linen shirt", "max": 60 },
+    "price": { "type": "text", "default": "$48", "max": 16 },
+    "badge": { "type": "text", "default": "Spring sale", "max": 24 },
+    "photo": { "type": "image", "default": "assets/linen-shirt.jpg" },
+    "brand": { "type": "color", "default": "#1E3A2B" }
+  },
+  "sizes": {
+    "1080x1080": {
+      "background": "#F4EFE6",
+      "layers": [
+        { "name": "photo", "type": "image", "src": "{photo}", "x": 0, "y": 0, "w": 1080, "h": 720, "fit": "cover" },
+        { "name": "badge", "type": "rect", "x": 64, "y": 64, "w": 300, "h": 72, "radius": 36, "fill": "{brand}" },
+        { "name": "badge text", "type": "text", "text": "{badge}", "x": 64, "y": 64, "w": 300, "h": 72, "font": "Archivo", "weight": 700, "size": 30, "minSize": 20, "lines": 1, "align": "center", "valign": "middle", "transform": "upper", "letterSpacing": 0.08, "color": "#F4EFE6" },
+        { "name": "title", "type": "text", "text": "{title}", "x": 64, "y": 768, "w": 640, "h": 230, "font": "Fraunces", "weight": 700, "size": 100, "minSize": 56, "lines": 2, "lineHeight": 1.02, "valign": "middle", "color": "{brand}" },
+        { "name": "price", "type": "text", "text": "{price}", "x": 720, "y": 768, "w": 296, "h": 230, "font": "Archivo", "weight": 900, "size": 120, "minSize": 60, "lines": 1, "align": "right", "valign": "middle", "color": "{brand}" },
+        { "name": "leaf", "type": "image", "src": "assets/fernwood-leaf.svg", "x": 64, "y": 1010, "w": 32, "h": 32, "fit": "contain" },
+        { "name": "shop", "type": "text", "text": "Fernwood", "x": 106, "y": 1008, "w": 400, "h": 36, "font": "Fraunces", "weight": 700, "size": 28, "lines": 1, "valign": "middle", "color": "{brand}" }
+      ]
+    },
+    "1200x628": {
+      "background": "#F4EFE6",
+      "layers": [
+        { "name": "photo", "type": "image", "src": "{photo}", "x": 600, "y": 0, "w": 600, "h": 628, "fit": "cover" },
+        { "name": "badge", "type": "rect", "x": 64, "y": 64, "w": 280, "h": 64, "radius": 32, "fill": "{brand}" },
+        { "name": "badge text", "type": "text", "text": "{badge}", "x": 64, "y": 64, "w": 280, "h": 64, "font": "Archivo", "weight": 700, "size": 26, "minSize": 18, "lines": 1, "align": "center", "valign": "middle", "transform": "upper", "letterSpacing": 0.08, "color": "#F4EFE6" },
+        { "name": "title", "type": "text", "text": "{title}", "x": 64, "y": 170, "w": 500, "h": 230, "font": "Fraunces", "weight": 700, "size": 96, "minSize": 52, "lines": 2, "lineHeight": 1.02, "valign": "bottom", "color": "{brand}" },
+        { "name": "price", "type": "text", "text": "{price}", "x": 64, "y": 420, "w": 500, "h": 110, "font": "Archivo", "weight": 900, "size": 96, "minSize": 48, "lines": 1, "color": "{brand}" },
+        { "name": "leaf", "type": "image", "src": "assets/fernwood-leaf.svg", "x": 64, "y": 548, "w": 28, "h": 28, "fit": "contain" },
+        { "name": "shop", "type": "text", "text": "Fernwood", "x": 100, "y": 546, "w": 400, "h": 32, "font": "Fraunces", "weight": 700, "size": 24, "lines": 1, "valign": "middle", "color": "{brand}" }
+      ]
+    },
+    "1080x1920": {
+      "background": "#F4EFE6",
+      "layers": [
+        { "name": "photo", "type": "image", "src": "{photo}", "x": 0, "y": 0, "w": 1080, "h": 1280, "fit": "cover" },
+        { "name": "badge", "type": "rect", "x": 64, "y": 120, "w": 340, "h": 84, "radius": 42, "fill": "{brand}" },
+        { "name": "badge text", "type": "text", "text": "{badge}", "x": 64, "y": 120, "w": 340, "h": 84, "font": "Archivo", "weight": 700, "size": 34, "minSize": 22, "lines": 1, "align": "center", "valign": "middle", "transform": "upper", "letterSpacing": 0.08, "color": "#F4EFE6" },
+        { "name": "title", "type": "text", "text": "{title}", "x": 64, "y": 1340, "w": 952, "h": 260, "font": "Fraunces", "weight": 700, "size": 124, "minSize": 64, "lines": 2, "lineHeight": 1.02, "valign": "middle", "color": "{brand}" },
+        { "name": "price", "type": "text", "text": "{price}", "x": 64, "y": 1610, "w": 952, "h": 150, "font": "Archivo", "weight": 900, "size": 132, "minSize": 64, "lines": 1, "color": "{brand}" },
+        { "name": "leaf", "type": "image", "src": "assets/fernwood-leaf.svg", "x": 64, "y": 1810, "w": 40, "h": 40, "fit": "contain" },
+        { "name": "shop", "type": "text", "text": "Fernwood", "x": 116, "y": 1808, "w": 400, "h": 44, "font": "Fraunces", "weight": 700, "size": 34, "lines": 1, "valign": "middle", "color": "{brand}" }
+      ]
+    }
+  }
+}

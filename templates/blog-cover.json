@@ -1,0 +1,25 @@
+{
+  "id": "blog-cover",
+  "name": "Blog cover",
+  "description": "A link preview image for a blog post or page, at the size social sites and chat apps use.",
+  "fields": {
+    "title": { "type": "text", "default": "How we ship a week of social images before lunch", "max": 120 },
+    "tag": { "type": "text", "default": "Guides", "max": 24 },
+    "author": { "type": "text", "default": "By the Fernwood team", "max": 60 },
+    "site": { "type": "text", "default": "fernwood.example", "max": 40 },
+    "background": { "type": "color", "default": "#1E3A2B" },
+    "accent": { "type": "color", "default": "#C9F27B" }
+  },
+  "sizes": {
+    "1200x630": {
+      "background": "{background}",
+      "layers": [
+        { "name": "circle", "type": "ellipse", "x": 860, "y": -180, "w": 560, "h": 560, "fill": "{accent}", "opacity": 0.14 },
+        { "name": "tag", "type": "text", "text": "{tag}", "x": 72, "y": 72, "w": 600, "h": 40, "font": "Space Grotesk", "weight": 700, "size": 26, "lines": 1, "transform": "upper", "letterSpacing": 0.12, "color": "{accent}" },
+        { "name": "title", "type": "text", "text": "{title}", "x": 72, "y": 136, "w": 1000, "h": 330, "font": "Space Grotesk", "weight": 700, "size": 84, "minSize": 44, "lines": 3, "lineHeight": 1.05, "valign": "middle", "color": "#FFFFFF" },
+        { "name": "author", "type": "text", "text": "{author}", "x": 72, "y": 520, "w": 640, "h": 40, "font": "Space Grotesk", "weight": 500, "size": 28, "minSize": 20, "lines": 1, "color": "#FFFFFF", "opacity": 0.8 },
+        { "name": "site", "type": "text", "text": "{site}", "x": 728, "y": 520, "w": 400, "h": 40, "font": "Space Grotesk", "weight": 500, "size": 28, "minSize": 20, "lines": 1, "align": "right", "color": "{accent}" }
+      ]
+    }
+  }
+}

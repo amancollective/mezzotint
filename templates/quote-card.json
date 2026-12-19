@@ -1,0 +1,33 @@
+{
+  "id": "quote-card",
+  "name": "Quote card",
+  "description": "A customer quote with their name and role, for social posts.",
+  "fields": {
+    "quote": { "type": "text", "default": "We cut our image work from a day a week to ten minutes.", "max": 220 },
+    "name": { "type": "text", "default": "Priya Raman", "max": 40 },
+    "role": { "type": "text", "default": "Head of growth, Fernwood", "max": 60 },
+    "accent": { "type": "color", "default": "#FFC83D" }
+  },
+  "sizes": {
+    "1080x1080": {
+      "background": "#14102A",
+      "layers": [
+        { "name": "mark", "type": "text", "text": "\u201C", "x": 80, "y": 40, "w": 200, "h": 220, "font": "Fraunces", "weight": 700, "size": 260, "lines": 1, "color": "{accent}" },
+        { "name": "quote", "type": "text", "text": "{quote}", "x": 80, "y": 250, "w": 920, "h": 520, "font": "Fraunces", "weight": 400, "size": 76, "minSize": 40, "lineHeight": 1.15, "valign": "middle", "color": "#F7F3FF" },
+        { "name": "rule", "type": "rect", "x": 80, "y": 840, "w": 72, "h": 6, "fill": "{accent}" },
+        { "name": "name", "type": "text", "text": "{name}", "x": 80, "y": 870, "w": 920, "h": 56, "font": "Archivo", "weight": 700, "size": 42, "minSize": 28, "lines": 1, "color": "#F7F3FF" },
+        { "name": "role", "type": "text", "text": "{role}", "x": 80, "y": 932, "w": 920, "h": 50, "font": "Archivo", "weight": 400, "size": 34, "minSize": 24, "lines": 1, "color": "#C3BADB" }
+      ]
+    },
+    "1080x1350": {
+      "background": "#14102A",
+      "layers": [
+        { "name": "mark", "type": "text", "text": "\u201C", "x": 80, "y": 60, "w": 200, "h": 240, "font": "Fraunces", "weight": 700, "size": 280, "lines": 1, "color": "{accent}" },
+        { "name": "quote", "type": "text", "text": "{quote}", "x": 80, "y": 300, "w": 920, "h": 700, "font": "Fraunces", "weight": 400, "size": 84, "minSize": 44, "lineHeight": 1.15, "valign": "middle", "color": "#F7F3FF" },
+        { "name": "rule", "type": "rect", "x": 80, "y": 1080, "w": 72, "h": 6, "fill": "{accent}" },
+        { "name": "name", "type": "text", "text": "{name}", "x": 80, "y": 1112, "w": 920, "h": 60, "font": "Archivo", "weight": 700, "size": 46, "minSize": 28, "lines": 1, "color": "#F7F3FF" },
+        { "name": "role", "type": "text", "text": "{role}", "x": 80, "y": 1180, "w": 920, "h": 54, "font": "Archivo", "weight": 400, "size": 36, "minSize": 24, "lines": 1, "color": "#C3BADB" }
+      ]
+    }
+  }
+}
